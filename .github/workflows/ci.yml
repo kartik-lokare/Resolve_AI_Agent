@@ -1,0 +1,23 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Check for syntax errors
+        run: python -m compileall backend frontend
+      - name: Install backend packages
+        run: pip install -r backend/requirements.txt pytest
+      - name: Run tests
+        working-directory: backend
+        run: python -m pytest test_app.py
+      - name: Build backend image
+        run: docker build -t backend ./backend
+      - name: Build frontend image
+        run: docker build -t frontend ./frontend

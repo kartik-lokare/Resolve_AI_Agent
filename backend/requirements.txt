@@ -1,0 +1,16 @@
+python-dotenv
+langchain-core
+langchain-classic
+langchain-community
+langchain-google-genai
+langchain-chroma
+langchain-text-splitters
+langgraph
+pypdf
+rank_bm25
+sqlalchemy
+pymysql
+cryptography
+fastapi
+uvicorn
+certifi
