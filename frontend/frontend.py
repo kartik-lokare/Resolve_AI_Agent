@@ -87,7 +87,7 @@ def approvals_page():
     st.header("Human approval")
 
     if "token" not in st.session_state:
-        st.info("Demo login only. all customer data here is sample data.")
+        st.info("this is demo login.all customer data here is sample data.")
         st.code("manager@shopease.com")
         st.code("Password123")
 
