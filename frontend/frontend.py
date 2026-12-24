@@ -85,18 +85,22 @@ def policies_page():
 
 def approvals_page():
     st.header("Human approval")
-    st.write("Use this email and password to log in:")
-    st.code("manager@shopease.com")
-    st.code("Password123")
+
     if "token" not in st.session_state:
+        st.write("Use this email and password to log in:")
+        st.code("manager@shopease.com")
+        st.code("Password123")
+
         with st.form("login"):
-            email=st.text_input("Email","manager@shopease.com")
-            password =st.text_input("Password",type="password")
+            email = st.text_input("Email", "manager@shopease.com")
+            password = st.text_input("Password", type="password")
+
             if st.form_submit_button("Log in"):
-                st.session_state.token=api("/api/login",{"email":email,"password":password})["token"]
+                st.session_state.token = api("/api/login", {"email": email, "password": password})["token"]
                 st.rerun()
         return
 
+    # keep the rest of your approvals code here
     tickets=api("/api/approvals")
     waiting=[t for t in tickets if t["status"] in ("open","pending_approval")]
     approved =[t for t in tickets if t["status"] == "approved"]
