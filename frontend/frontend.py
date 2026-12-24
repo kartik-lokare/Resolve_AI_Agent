@@ -33,6 +33,7 @@ def api(path,body=None):
 
 def chat_page():
     st.header("Chat")
+    st.info("Sample store data: choose a customer and ask about their order,refund or store policies")
     names={c["id"]:c["name"] for c in api("/api/customers")}
     customer_id=st.selectbox("Chatting as",list(names),format_func=names.get)
     chats=st.session_state.setdefault("chats" ,{})
