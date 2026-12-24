@@ -8,28 +8,27 @@ from sqlalchemy.sql import func
 
 load_dotenv()
 
-database_url = URL.create(drivername="mysql+pymysql",
+database_url=URL.create(drivername="mysql+pymysql",
     username=os.getenv("DB_USER"),
     password=os.getenv("DB_PASSWORD"),
     host=os.getenv("DB_HOST","localhost"),
     port=int(os.getenv("DB_PORT","3306")),
-    database=os.getenv("DB_NAME","resolveAI")
-)
+    database=os.getenv("DB_NAME","resolveAI"))
 
-connect_args = {}
+connect_args ={}
 if os.getenv("DB_SSL") == "true":
-    connect_args = {"ssl": {"ca": certifi.where()}}
+    connect_args={"ssl":{"ca":certifi.where()}}
 
-engine = create_engine(database_url, pool_pre_ping=True, connect_args=connect_args)
+engine=create_engine(database_url,pool_pre_ping=True,connect_args=connect_args)
 SessionLocal =sessionmaker(bind=engine)
-Base= declarative_base()
+Base=declarative_base()
 
 class Customer(Base):
     __tablename__ = "customers"
     customer_id =Column(Integer,primary_key=True)
     name= Column(String(100),nullable=False)
     email = Column(String(150),unique=True,nullable=False)
-    order_number = Column(String(50))
+    order_number =Column(String(50))
     product_name =Column(String(200))
     order_status= Column(String(50))
     amount =Column(DECIMAL(12,2))
