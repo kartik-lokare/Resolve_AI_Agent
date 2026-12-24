@@ -200,8 +200,8 @@ The tests use stand-ins for Gemini and the backend, so CI needs no API key. They
 
 ## 📸 Screenshots
 
-![Chat](screenshots/chat.png)
-![Approvals](screenshots/approvals.png)
+![Chat](Screenshots/chat.png)
+![Approvals](Screenshots/approvals.png)
 
 ---
 
