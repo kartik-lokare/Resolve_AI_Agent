@@ -92,7 +92,7 @@ def approvals_page():
         st.code("Password123")
 
         with st.form("login"):
-            email = st.text_input("Email", "manager@shopease.com")
+            email = st.text_input("Email")
             password = st.text_input("Password", type="password")
 
             if st.form_submit_button("Log in"):
