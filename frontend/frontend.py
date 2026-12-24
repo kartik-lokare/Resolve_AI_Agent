@@ -42,7 +42,7 @@ def chat_page():
     for role,text in messages:
         st.chat_message(role).write(text)
 
-    question=st.chat_input("Write a massage...")
+    question=st.chat_input("Write a message...")
     if question:
         st.chat_message("user").write(question)
         with st.spinner("thinking..."):
@@ -87,7 +87,7 @@ def approvals_page():
     st.header("Human approval")
 
     if "token" not in st.session_state:
-        st.write("Use this email and password to log in:")
+        st.info("Demo login only. all customer data here is sample data.")
         st.code("manager@shopease.com")
         st.code("Password123")
 
@@ -100,7 +100,6 @@ def approvals_page():
                 st.rerun()
         return
 
-    # keep the rest of your approvals code here
     tickets=api("/api/approvals")
     waiting=[t for t in tickets if t["status"] in ("open","pending_approval")]
     approved =[t for t in tickets if t["status"] == "approved"]
