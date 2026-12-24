@@ -198,6 +198,13 @@ The tests use stand-ins for Gemini and the backend, so CI needs no API key. They
 
 ---
 
+## 📸 Screenshots
+
+![Chat](screenshots/chat.png)
+![Approvals](screenshots/approvals.png)
+
+---
+
 ## ⚠️ Limitations
 
 - No customer login: the demo lets you pick any sample customer.
